@@ -2024,16 +2024,11 @@ func (p *IBMS3fsProvisioner) Provision(ctx context.Context, options controller.P
                 <span class="cov7" title="71">valBucket = true
 </span>        }
 
-        //var err_msg error
-        <span class="cov7" title="71">if valBucket </span>{
-                <span class="cov7" title="71">creds, allowedNamespace, resConfApiKey, kpRootKeyCrn, err = p.getCredentials(ctx, pvc.SecretName, pvc.SecretNamespace)
-                if err != nil </span>{
-                        <span class="cov3" title="4">return nil, controller.ProvisioningFinished, fmt.Errorf(pvcName+":"+clusterID+":cannot get credentials: %v", err)
-</span>                }
-
-                <span class="cov7" title="67">creds.IAMEndpoint = sc.IAMEndpoint
-                sess = p.Backend.NewObjectStorageSession(sc.OSEndpoint, sc.OSStorageClass, creds, p.Logger)</span>
-        }
+        // credentials are always fetched so that allowed_ns is enforced even when bucket validation is skipped
+        <span class="cov7" title="71">creds, allowedNamespace, resConfApiKey, kpRootKeyCrn, err = p.getCredentials(ctx, pvc.SecretName, pvc.SecretNamespace)
+        if err != nil </span>{
+                <span class="cov3" title="4">return nil, controller.ProvisioningFinished, fmt.Errorf(pvcName+":"+clusterID+":cannot get credentials: %v", err)
+</span>        }
 
         <span class="cov7" title="67">if len(allowedNamespace) &gt; 0 </span>{
                 <span class="cov2" title="2">var allowed = false
@@ -2049,6 +2044,10 @@ func (p *IBMS3fsProvisioner) Provision(ctx context.Context, options controller.P
 </span>                }
         }
 
+        // session is always created so that versioning and object-path calls do not run on a nil session
+        <span class="cov7" title="66">creds.IAMEndpoint = sc.IAMEndpoint
+        sess = p.Backend.NewObjectStorageSession(sc.OSEndpoint, sc.OSStorageClass, creds, p.Logger)
+</span>
         <span class="cov7" title="66">contextLogger.Info(pvcName + ":" + clusterID + " ConfigBucketAccessPolicy: " + strconv.FormatBool(*ConfigBucketAccessPolicy) + ", SetQuotaLimit: " + strconv.FormatBool(*ConfigQuotaLimit))
 </span>
         <span class="cov7" title="66">if ConfigQuotaLimit != nil &amp;&amp; *ConfigQuotaLimit &amp;&amp; pvc.QuotaLimit != "false" </span>{
