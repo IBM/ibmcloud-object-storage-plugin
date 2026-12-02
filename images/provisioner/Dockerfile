@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi8/ubi-minimal:8.10-896
+FROM registry.access.redhat.com/ubi8/ubi-minimal:8.10-1796230907
 
 # Default values
 ARG git_commit_id=unknown
