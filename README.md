@@ -4,7 +4,7 @@ IBM Cloud Object Storage plug-in is a Kubernetes volume plug-in that enables Kub
 
 ## Prerequisites
 Before installing IBM Cloud Object Storage plug-in in a Kubernetes cluster, ensure:
-1. [RBAC](https://kubernetes.io/docs/admin/authorization/rbac/) should be enabled for the Kubernetes cluster.<br>
+1. [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) should be enabled for the Kubernetes cluster.<br>
 2. [S3FS-FUSE](https://github.com/s3fs-fuse/s3fs-fuse#installation) should be installed on every worker node in the cluster.
 
 ## Build the `provisioner` image and `driver` binary
