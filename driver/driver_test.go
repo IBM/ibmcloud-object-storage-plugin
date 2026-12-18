@@ -651,6 +651,7 @@ func Test_ObjectPath_Positive_PathWithPrefixForwardSlash(t *testing.T) {
 		"-o", "instance_name=" + testDir,
 		"-o", "cipher_suites=" + testTLSCipherSuite,
 		"-o", "default_acl=private",
+		"-o", "compat_dir",
 		"-o", "passwd_file=" + path.Join(dataRootPath, fmt.Sprintf("%x", sha256.Sum256([]byte(testDir))), passwordFileName),
 	}
 
@@ -682,6 +683,7 @@ func Test_ObjectPath_Positive_PathWithoutPrefixForwardSlash(t *testing.T) {
 		"-o", "instance_name=" + testDir,
 		"-o", "cipher_suites=" + testTLSCipherSuite,
 		"-o", "default_acl=private",
+		"-o", "compat_dir",
 		"-o", "passwd_file=" + path.Join(dataRootPath, fmt.Sprintf("%x", sha256.Sum256([]byte(testDir))), passwordFileName),
 	}
 
