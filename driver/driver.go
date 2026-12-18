@@ -661,6 +661,13 @@ func (p *S3fsPlugin) mountInternal(mountRequest interfaces.FlexVolumeMountReques
 		args = append(args, "-o", "use_xattr")
 	}
 
+	// object-path mounts a sub-directory of the bucket, so directories created
+	// without a directory-marker object are not visible unless compat_dir is set.
+	// Add it by default unless the user already provided it via additional mount params.
+	if options.ObjectPath != "" && !strings.Contains(options.AddMountParam, "compat_dir") {
+		args = append(args, "-o", "compat_dir")
+	}
+
 	if options.AddMountParam != "" {
 		paramSlice := strings.Split(options.AddMountParam, ",")
 		for _, value := range paramSlice {
